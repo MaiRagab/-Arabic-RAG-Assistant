@@ -82,7 +82,7 @@ The prompt tells the model to use only the given passages, cite the document ID,
 | `eval_30.csv` | The 30 evaluation questions |
 | `ML2project.ipynb` | Notebook used to build the retrieval part |
 | `evaluation.ipynb` | Evaluation notebook |
-| `results/` | Evaluation outputs (see section 8) |
+| `retrieval_results.csv`, `retrieval_results_big.csv`, `dialect_results.csv`, `abstention_results.csv`, `eval_results_reviewed_final.csv` | Evaluation outputs (see section 8) |
 | `screenshots/` | App screenshots |
 | `requirements.txt`, `environment.yml` | Libraries and environment |
 | `test_retriever.py`, `test_llm.py` | Small test scripts |
@@ -110,7 +110,7 @@ streamlit run app.py
 
 The key can also be entered in the app sidebar.
 
-To run the evaluation on Google Colab, upload the project files, install `sentence-transformers faiss-cpu rank_bm25 pandas requests` (without pinned versions), add `GROQ_API_KEY` to Colab secrets, and open `evaluation.ipynb`. Free Groq usage is rate-limited, so the notebook can reuse the saved results in `results/` instead of calling the API again.
+To run the evaluation on Google Colab, upload the project files, install `sentence-transformers faiss-cpu rank_bm25 pandas requests` (without pinned versions), and open `evaluation.ipynb`. The retrieval evaluation does not call the Groq API.
 
 ## 7. Screenshots
 
@@ -126,7 +126,7 @@ The app takes an Arabic question, shows the generated answer, and lists the retr
 
 ## 8. Evaluation and results
 
-The evaluation has four parts: automatic retrieval metrics on 30 questions, the same metrics on a larger random sample of 75 questions, a manual review of the generated answers, and a separate abstention test with questions that have no answer in the passages. All 30 questions of the first set have their answer in the collection. Outputs are in `results/`:
+The evaluation has four parts: automatic retrieval metrics on 30 questions, the same metrics on a larger random sample of 75 questions, a manual review of the generated answers, and a separate abstention test with questions that have no answer in the passages. All 30 questions of the first set have their answer in the collection. Outputs are saved in the repository root:
 
 | File | Content |
 |---|---|
@@ -135,7 +135,6 @@ The evaluation has four parts: automatic retrieval metrics on 30 questions, the 
 | `dialect_results.csv` | Metrics by dialect for the 30 questions |
 | `eval_results_reviewed_final.csv` | Manual review of the 30 questions (Top-K = 1 and 3) |
 | `abstention_results.csv` | Retrieval results for the 10 unanswerable questions |
-| `abstention_pipeline_results.csv` | Answers of the full pipeline on the 10 unanswerable questions |
 
 ### 8.1 Retrieval (automatic)
 
@@ -195,7 +194,7 @@ Top-K = 3 answers more questions (26 answered vs 22) because the model can pick 
 
 Every abstention in the 30 questions was judged appropriate: either the correct passage was not retrieved, or the passage itself does not contain the answer (for example, a medical classification table that only names an enzyme). Abstentions were detected by looking for the standard sentence inside the answer, because the model sometimes adds a document ID or a short note after it: 12 of the 60 answers (8 at Top-K = 1, 4 at Top-K = 3) are abstentions.
 
-Full table: `results/eval_results_reviewed_final.csv`.
+Full table: `eval_results_reviewed_final.csv`.
 
 ### 8.3 Error analysis
 
